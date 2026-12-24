@@ -1,176 +1,298 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V2B Realty Private Limited | Strategic Advisory &amp; Mandates</title>
+  <title>V2B Realty Private Limited | Vision. Value. Victory.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #161815;
-      --surface: #1d201b;
-      --surface-2: #242822;
-      --brass: #c4a062;
-      --brass-bright: #e4c890;
-      --line: rgba(196, 160, 98, 0.22);
-      --line-strong: rgba(196, 160, 98, 0.55);
-      --ink: #f4efe6;
-      --muted: #b2aaa0;
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img
+          src="logo.png"
+          alt="V2B Realty Private Limited"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <span class="brand-mark" style="display:none;">V2B</span>
+        <span class="brand-text">
+          <strong>V2B Realty</strong>
+          <small>Private Limited</small>
+        </span>
+      </a>
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#leadership">Leadership</a>
+        <button type="button" class="nav-cta" id="openModalBtn">Briefing Desk</button>
+      </nav>
+    </div>
+  </header>
 
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+  <main id="top">
+    <!-- Split Editorial Hero -->
+    <section class="split-hero">
+      <div class="split-left">
+        <p class="eyebrow">Greetings from V2B Realty's</p>
+        <h1>Vision.<br />Value.<br />Victory.</h1>
+        <p class="pillars">Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.</p>
+        <p class="lead">
+          Looking for the right real estate partner—not just another property consultant?
+          We advise individuals, investors, and enterprises across Bangalore and major Indian cities.
+        </p>
+        <div class="actions">
+          <a href="#expertise" class="btn btn-brass">Explore Mandates</a>
+          <a href="#contact" class="btn btn-outline">Connect With Us</a>
+        </div>
+      </div>
+      <div class="split-right" aria-hidden="true">
+        <div class="parallax-photo" data-speed="0.18" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');"></div>
+      </div>
+    </section>
 
-    h1, h2, h3, h4 {
-      font-family: var(--serif);
-      font-weight: 400;
-      color: var(--brass-bright);
-      letter-spacing: -0.015em;
-      line-height: 1.04;
-    }
+    <!-- Vision Split Band -->
+    <section class="split-hero split-reverse">
+      <div class="split-right" aria-hidden="true">
+        <div class="parallax-photo" data-speed="0.14" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');"></div>
+      </div>
+      <div class="split-left">
+        <p class="eyebrow">Our Mandate</p>
+        <h2>Our vision is to be the most trusted real estate partner across India.</h2>
+        <p class="lead">
+          From residential land and villas to institutional commercial assets, every mandate
+          is structured around clarity, diligence, and long-term value.
+        </p>
+        <div class="actions">
+          <button type="button" class="btn btn-outline" id="openModalBtnAlt">Request Advisory Deck</button>
+        </div>
+      </div>
+    </section>
 
-    a { color: inherit; text-decoration: none; }
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Core Capabilities</p>
+          <h2>Our Services</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="index">01</span>
+            <h3>Strategic Property Advisory</h3>
+            <p>Portfolio positioning, corridor evaluation, and structured guidance for immediate and future plans.</p>
+          </article>
+          <article class="card">
+            <span class="index">02</span>
+            <h3>Curated Property Sourcing</h3>
+            <p>Vetted residential and commercial opportunities matched to capital, operational, and scale goals.</p>
+          </article>
+          <article class="card">
+            <span class="index">03</span>
+            <h3>End-to-End Transaction Management</h3>
+            <p>Transparent coordination from shortlisting and commercial terms through documentation and closure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    .wrap { width: min(1300px, 92vw); margin: 0 auto; }
+    <!-- Tabbed & Filterable Expertise -->
+    <section id="expertise" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Residential &amp; Commercial</p>
+          <h2>Our Expertise</h2>
 
-    /* Header */
-    .topbar {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 50;
-      background: rgba(22, 24, 21, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
+          <div class="controls">
+            <div class="tabs" role="tablist" aria-label="Mandate categories">
+              <button type="button" class="tab is-active" data-filter="all">All</button>
+              <button type="button" class="tab" data-filter="residential">Residential</button>
+              <button type="button" class="tab" data-filter="commercial">Commercial</button>
+            </div>
+            <div class="pills" aria-label="Corridor filters">
+              <button type="button" class="pill is-active" data-corridor="all">All Markets</button>
+              <button type="button" class="pill" data-corridor="bangalore">Bangalore</button>
+              <button type="button" class="pill" data-corridor="pan-india">Pan-India</button>
+            </div>
+          </div>
+        </div>
 
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 80px;
-      gap: 24px;
-    }
+        <div class="grid-3 showcase-grid" id="showcaseGrid">
+          <article class="listing-card" data-category="residential" data-corridor="bangalore">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Luxury Villa in Bangalore" />
+            <div class="listing-body">
+              <span class="meta">Residential &bull; Bangalore</span>
+              <h3>Villas &amp; Duplexes</h3>
+              <p>Buying, Selling &amp; Leasing &bull; Gated Communities</p>
+              <button type="button" class="text-link" data-spec="villas">View Mandate Spec</button>
+            </div>
+          </article>
 
-    .brand { display: flex; align-items: center; gap: 14px; }
+          <article class="listing-card" data-category="residential" data-corridor="bangalore">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Apartments and Independent Houses" />
+            <div class="listing-body">
+              <span class="meta">Residential &bull; Bangalore</span>
+              <h3>Apartments &amp; Houses</h3>
+              <p>Independent Houses &bull; Plots &amp; Residential Land</p>
+              <button type="button" class="text-link" data-spec="plots">View Mandate Spec</button>
+            </div>
+          </article>
 
-    .logo-frame {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface-2);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
+          <article class="listing-card" data-category="commercial" data-corridor="pan-india">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Commercial Office and Retail Spaces" />
+            <div class="listing-body">
+              <span class="meta">Commercial &bull; Pan-India</span>
+              <h3>Office Spaces &amp; Retail</h3>
+              <p>Co-working &bull; Co-living &bull; Commercial Land</p>
+              <button type="button" class="text-link" data-spec="office">View Mandate Spec</button>
+            </div>
+          </article>
 
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 6px;
-      background: #f5f0e6;
-      display: block;
-    }
+          <article class="listing-card" data-category="commercial" data-corridor="pan-india">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" alt="Warehouses and Logistics" />
+            <div class="listing-body">
+              <span class="meta">Commercial &bull; Pan-India</span>
+              <h3>Warehouses &amp; Logistics</h3>
+              <p>Built-to-Suit (BTS) &bull; Industrial Corridors</p>
+              <button type="button" class="text-link" data-spec="bts">View Mandate Spec</button>
+            </div>
+          </article>
 
-    .logo-monogram {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      letter-spacing: 0.1em;
-      color: var(--brass-bright);
-      background: radial-gradient(circle at 30% 25%, rgba(228, 200, 144, 0.22), transparent 72%);
-    }
+          <article class="listing-card" data-category="commercial" data-corridor="pan-india">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Hotels and Hospitality Assets" />
+            <div class="listing-body">
+              <span class="meta">Commercial &bull; Pan-India</span>
+              <h3>Hotels &amp; Hospitals</h3>
+              <p>Institutional Assets &bull; Operator-Ready Sites</p>
+              <button type="button" class="text-link" data-spec="institutional">View Mandate Spec</button>
+            </div>
+          </article>
 
-    .logo-frame.is-fallback img { display: none; }
-    .logo-frame.is-fallback .logo-monogram { display: flex; }
+          <article class="listing-card" data-category="residential" data-corridor="pan-india">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Curated Land Parcels" />
+            <div class="listing-body">
+              <span class="meta">Advisory &bull; Bangalore &amp; India</span>
+              <h3>Land &amp; Capital Mandates</h3>
+              <p>Long-Term Appreciation &bull; Joint Development</p>
+              <button type="button" class="text-link" data-spec="land">View Mandate Spec</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    .brand-text strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.32rem;
-      font-weight: 500;
-      line-height: 1.05;
-      color: var(--ink);
-    }
+    <!-- Leadership -->
+    <section id="leadership" class="section quote-band">
+      <div class="container">
+        <p class="eyebrow">Leadership</p>
+        <h2>Client &amp; Partner Focus</h2>
+        <div class="grid-3 quotes">
+          <blockquote class="quote-card">
+            <span class="mark">&ldquo;</span>
+            <p>Our focus is to understand your requirements and deliver the right real estate solutions with transparency and professionalism.</p>
+            <footer>Lakshmipathi Bandi &mdash; Founder &amp; CEO</footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <span class="mark">&ldquo;</span>
+            <p>Whether your requirement is immediate or part of your future plans, we structure mandates around verifiable value.</p>
+            <footer>Strategic Advisory Desk</footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <span class="mark">&ldquo;</span>
+            <p>Unified residential and commercial execution across Bangalore and major Indian growth corridors.</p>
+            <footer>Transaction Management</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
 
-    .brand-text span {
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
+    <!-- Contact / Let's Talk -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">V2B Realty Private Limited</p>
+          <h2>Let's Talk</h2>
+          <p class="lead">
+            Kindly share your contact details or connect us with the appropriate person for a brief discussion.
+          </p>
+          <div class="contact-stack">
+            <div class="contact-pill">Founder &amp; CEO: Lakshmipathi Bandi</div>
+            <div class="contact-pill">Markets: Bangalore &amp; Major Cities in India</div>
+            <a class="contact-pill" href="mailto:v2brealtyprivatelimited@gmail.com">v2brealtyprivatelimited@gmail.com</a>
+          </div>
+        </div>
 
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+        <div class="hours-card">
+          <h3>Advisory Hours</h3>
+          <p>Monday to Friday<br />9:00 AM &ndash; 6:00 PM IST</p>
+          <p>Saturday<br />9:00 AM &ndash; 1:00 PM IST</p>
+          <p class="muted">Sunday &amp; Site Briefings by appointment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    .nav a:hover { color: var(--brass-bright); }
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>V2B Realty Private Limited</span>
+      <span>&copy; <span id="year"></span> Vision. Value. Victory.</span>
+    </div>
+  </footer>
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
+  <!-- Spec Modal -->
+  <div class="modal" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <p class="eyebrow" id="specCategory">Mandate Brief</p>
+      <h3 id="specTitle">Title</h3>
+      <p id="specDesc" class="lead"></p>
+      <ul id="specPoints" class="spec-list"></ul>
+      <div class="actions">
+        <button type="button" class="btn btn-brass" id="specInquireBtn">Draft Inquiry Email</button>
+      </div>
+    </div>
+  </div>
 
-    .btn-brass {
-      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
-      color: #151714;
-      font-weight: 600;
-    }
+  <!-- Briefing / Email Draft Modal -->
+  <div class="modal" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefTitle" hidden>
+    <div class="modal-backdrop" data-close-brief></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-brief aria-label="Close">&times;</button>
+      <p class="eyebrow">Direct Dispatch</p>
+      <h3 id="briefTitle">Share Mandate Details</h3>
+      <form id="briefForm" class="brief-form">
+        <label>
+          Your Name / Organization
+          <input type="text" name="name" required placeholder="e.g., Rohan Kulkarni" />
+        </label>
+        <label>
+          Mandate Category
+          <select name="category">
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Built-to-Suit (BTS)">Built-to-Suit (BTS)</option>
+            <option value="Land & Advisory">Land &amp; Advisory</option>
+          </select>
+        </label>
+        <label>
+          Preferred Corridor &amp; Timeline
+          <input type="text" name="corridor" placeholder="e.g., Whitefield / ORR, Q2" />
+        </label>
+        <label>
+          Brief Notes
+          <textarea name="notes" rows="3" placeholder="Area, budget range, or key requirements"></textarea>
+        </label>
+        <button type="submit" class="btn btn-brass full">Open Email Draft to V2B Realty</button>
+      </form>
+    </div>
+  </div>
 
-    .btn-brass:hover { filter: brightness(1.06); transform: translateY(-1px); }
-
-    .btn-line {
-      border-color: var(--line-strong);
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .btn-line:hover { border-color: var(--brass-bright); background: rgba(196, 160, 98, 0.08); }
-
-    /* Hero */
-    .hero {
-      padding-top: 80px;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      min-height: 94vh;
-    }
-
-    .hero-left {
-      padding: 76px 7% 64px;
-      display: flex;
-      flex-direction: column;
-      justify-content
+  <script src="script.js"></script>
+</body>
+</html>
