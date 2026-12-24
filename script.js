@@ -1,8 +1,19 @@
-const button = document.getElementById("btn");
-const statusText = document.getElementById("status");
-let clicks = 0;
+let count = 0;
 
-button.addEventListener("click", () => {
-  clicks += 1;
-  statusText.textContent = `Button clicked ${clicks} ${clicks === 1 ? "time" : "times"}!`;
-});
+const counterBtn = document.getElementById("counter-btn");
+const resetBtn = document.getElementById("reset-btn");
+const countDisplay = document.getElementById("count-display");
+
+if (counterBtn && countDisplay) {
+  counterBtn.addEventListener("click", () => {
+    count += 1;
+    countDisplay.textContent = `Button clicked ${count} ${count === 1 ? "time" : "times"}!`;
+  });
+}
+
+if (resetBtn && countDisplay) {
+  resetBtn.addEventListener("click", () => {
+    count = 0;
+    countDisplay.textContent = "Button clicked 0 times!";
+  });
+}
