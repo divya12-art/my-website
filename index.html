@@ -13,13 +13,15 @@
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <img
-          src="23316.jpg"
-          alt="V2B Reality's Logo"
-          class="brand-logo is-loaded"
-          onload="this.classList.add('is-loaded');"
-          onerror="this.remove();"
-        />
+        <span class="logo-frame">
+          <img
+            src="./1798121407644.png"
+            alt="V2B Reality's Logo"
+            class="brand-logo"
+            onerror="this.parentElement.style.display='none'; document.getElementById('logoMissingHeader').style.display='inline-flex';"
+          />
+        </span>
+        <span id="logoMissingHeader" class="logo-missing" style="display:none;">1798121407644.png not found</span>
         <span class="brand-text">
           <strong>V2B Reality's</strong>
         </span>
@@ -42,13 +44,14 @@
         <h1>Vision.<br />Value.<br />Victory.</h1>
         <p class="pillars">Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.</p>
         <div class="logo-lockup">
-          <img
-            src="23316.jpg"
-            alt="V2B Reality's"
-            class="lockup-img is-loaded"
-            onload="this.classList.add('is-loaded');"
-            onerror="this.remove();"
-          />
+          <span class="logo-frame logo-frame-sm">
+            <img
+              src="./1798121407644.png"
+              alt="V2B Reality's"
+              class="lockup-img"
+              onerror="this.parentElement.style.display='none';"
+            />
+          </span>
           <span>V2B REALITY'S</span>
         </div>
         <p class="lead">
@@ -225,13 +228,14 @@
       <div class="container contact-grid">
         <div>
           <div class="logo-lockup">
-            <img
-              src="23316.jpg"
-              alt="V2B Reality's"
-              class="lockup-img is-loaded"
-              onload="this.classList.add('is-loaded');"
-              onerror="this.remove();"
-            />
+            <span class="logo-frame logo-frame-sm">
+              <img
+                src="./1798121407644.png"
+                alt="V2B Reality's"
+                class="lockup-img"
+                onerror="this.parentElement.style.display='none';"
+              />
+            </span>
             <span>V2B REALITY'S</span>
           </div>
           <h2>Let's Talk</h2>
