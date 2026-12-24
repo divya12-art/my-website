@@ -138,7 +138,7 @@ document.getElementById("briefForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const data = new FormData(e.currentTarget);
   const subject = encodeURIComponent(
-    `V2B Realty Mandate Inquiry — ${data.get("category")} (${data.get("name")})`
+    `V2B Reality's Mandate Inquiry — ${data.get("category")} (${data.get("name")})`
   );
   const body = encodeURIComponent(
     [
