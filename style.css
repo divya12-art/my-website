@@ -198,28 +198,23 @@ h2 {
   align-items: flex-start;
 }
 
-/* Outline / highlight mark only — no white rectangle or border box */
+/* Outline mark only — no white rectangle or border box */
 .contact-logo-outline {
-  width: 220px;
-  height: 104px;
-  overflow: hidden;
+  width: 196px;
+  height: 84px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
+  justify-content: flex-start;
+  margin-bottom: 10px;
   background: transparent;
   border: 0;
-  isolation: isolate;
 }
 
-.contact-logo-mark {
+.contact-logo-svg {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  transform: scale(2.85) translateY(-10%);
-  transform-origin: center;
-  mix-blend-mode: screen;
-  filter: contrast(1.45) saturate(1.25) drop-shadow(0 0 1px rgba(212, 182, 120, 0.85));
+  color: var(--brass-bright);
+  display: block;
 }
 
 .lead {
