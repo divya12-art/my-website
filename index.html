@@ -238,11 +238,9 @@
               src="./24583.png"
               alt="V2B Reality's Logo"
               class="contact-logo-img"
-              onerror="this.parentElement.style.display='none';"
+              onerror="this.parentElement.classList.add('is-fallback'); this.remove();"
             />
-          </div>
-          <div class="logo-lockup">
-            <span>V2B REALITY'S</span>
+            <span class="contact-logo-fallback" aria-hidden="true">V2B REALITY'S</span>
           </div>
           <h2>Let's Talk</h2>
           <p class="lead">

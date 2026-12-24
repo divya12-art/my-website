@@ -230,6 +230,18 @@ h2 {
   transform-origin: center;
 }
 
+.contact-logo-fallback {
+  display: none;
+  color: var(--olive-deep);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-size: 0.85rem;
+}
+
+.contact-logo-above.is-fallback .contact-logo-fallback {
+  display: inline-block;
+}
+
 .lead {
   color: var(--ivory);
   max-width: 52ch;
