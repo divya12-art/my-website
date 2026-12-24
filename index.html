@@ -4,402 +4,890 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>V2B Realty Private Limited | Vision. Value. Victory.</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#070d19',
-              900: '#0b162c',
-              800: '#112240',
-              700: '#1b335c',
-            },
-            gold: {
-              300: '#f3d88c',
-              400: '#e2be62',
-              500: '#c9a243',
-              600: '#a6812c',
-            },
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #f3d88c 0%, #c9a243 55%, #f5e2a6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    :root {
+      --bg-olive: #252723;
+      --bg-olive-deep: #1e201c;
+      --brass: #b6955a;
+      --brass-light: #c9a96e;
+      --brass-muted: rgba(182, 149, 90, 0.35);
+      --text-cream: #e8e2d5;
+      --text-muted: #b0a999;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-    .gold-border-glow {
-      box-shadow: 0 0 0 1px rgba(201, 162, 67, 0.35), 0 18px 45px -15px rgba(0, 0, 0, 0.65);
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .hero-pattern {
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(201, 162, 67, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(27, 51, 92, 0.55) 0%, transparent 50%),
-        linear-gradient(180deg, #070d19 0%, #0b162c 60%, #070d19 100%);
+
+    body {
+      background-color: var(--bg-olive);
+      color: var(--brass-light);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      color: var(--brass);
+      line-height: 1.1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1240px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 32px;
+      border-radius: 9999px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--brass);
+      color: var(--brass-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(182, 149, 90, 0.12);
+    }
+
+    .btn-solid {
+      background: var(--brass);
+      border: 1px solid var(--brass);
+      color: #1e201c;
+      font-weight: 500;
+    }
+
+    .btn-solid:hover {
+      background: var(--brass-light);
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 40;
+      padding: 18px 0;
+      background: rgba(37, 39, 35, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(182, 149, 90, 0.16);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--brass-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      border-radius: 4px;
+      background: #fff;
+      padding: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      color: var(--text-cream);
+    }
+
+    .nav-links a:hover {
+      color: var(--brass-light);
+    }
+
+    /* Split Hero Section */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 92vh;
+    }
+
+    .split-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 8% 80px;
+      background: var(--bg-olive);
+    }
+
+    .split-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--brass);
+      margin-bottom: 48px;
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 5.2vw, 4.8rem);
+      color: var(--brass);
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      color: var(--text-cream);
+      font-size: 0.98rem;
+      max-width: 44ch;
+      margin-bottom: 36px;
+      opacity: 0.88;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .split-image {
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background: #1a1c19;
+    }
+
+    .split-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Vision Section */
+    .vision-title {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      max-width: 14ch;
+      margin-bottom: 32px;
+      color: var(--brass);
+    }
+
+    /* Showcase Sections */
+    .showcase-section {
+      padding: 96px 0;
+      border-top: 1px solid rgba(182, 149, 90, 0.14);
+    }
+
+    .showcase-section.alt {
+      background: var(--bg-olive-deep);
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      margin-bottom: 22px;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--brass-muted);
+      color: var(--text-cream);
+      padding: 8px 22px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--brass);
+      background: var(--brass);
+      color: #1e201c;
+      font-weight: 500;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .property-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .property-card.hidden {
+      display: none;
+    }
+
+    .property-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1a1c19;
+      margin-bottom: 22px;
+    }
+
+    .property-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .property-card:hover .property-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .property-meta {
+      border-top: 1px solid var(--brass-muted);
+      border-bottom: 1px solid var(--brass-muted);
+      padding: 22px 12px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .property-type {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brass-light);
+    }
+
+    .property-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--brass);
+    }
+
+    .property-specs {
+      font-size: 0.85rem;
+      color: var(--text-cream);
+      opacity: 0.85;
+    }
+
+    .property-action {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--brass-light);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      font-family: inherit;
+    }
+
+    /* Services Row */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .service-item {
+      border-top: 1px solid var(--brass);
+      padding-top: 24px;
+    }
+
+    .service-item h3 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .service-item p {
+      color: var(--text-cream);
+      font-size: 0.92rem;
+      opacity: 0.85;
+    }
+
+    /* Testimonial / Leadership Band */
+    .testimonial-band {
+      position: relative;
+      padding: 110px 0;
+      background:
+        linear-gradient(rgba(30, 32, 28, 0.88), rgba(30, 32, 28, 0.92)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 48px;
+    }
+
+    .quote-card {
+      border-top: 1px solid var(--brass-muted);
+      padding-top: 22px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--brass);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .quote-card p {
+      color: var(--text-cream);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    .quote-author {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brass-light);
+    }
+
+    /* Footer: Let's Talk / Business Hours */
+    .footer-section {
+      padding: 96px 0 60px;
+      background: var(--bg-olive);
+      border-top: 1px solid rgba(182, 149, 90, 0.16);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 32px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 400px;
+      margin-top: 28px;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      border: 1px solid var(--brass);
+      color: var(--brass-light);
+      font-size: 0.92rem;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .contact-pill:hover {
+      background: rgba(182, 149, 90, 0.1);
+    }
+
+    .social-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      background: var(--brass);
+      color: #1e201c;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hours-card {
+      background: var(--brass);
+      color: #1e201c;
+      border-radius: 28px;
+      padding: 36px 40px;
+      max-width: 380px;
+      margin-top: 28px;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .hours-card strong {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .hours-card strong:first-child {
+      margin-top: 0;
+    }
+
+    .footer-bottom {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(182, 149, 90, 0.16);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Inquiry Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 10, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-olive);
+      border: 1px solid var(--brass);
+      border-radius: 20px;
+      padding: 36px;
+      width: min(480px, 96vw);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: 0;
+      color: var(--brass-light);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .modal-box h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--text-cream);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      opacity: 0.85;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-light);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--brass-muted);
+      background: var(--bg-olive-deep);
+      color: var(--text-cream);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .split-section,
+      .property-grid,
+      .services-grid,
+      .quote-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-content {
+        padding: 110px 6% 56px;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" aria-label="V2B Realty's Crest">
-          <circle cx="50" cy="50" r="46" fill="#0b162c" stroke="#d4af52" stroke-width="3.5" />
-          <circle cx="50" cy="50" r="40" stroke="#d4af52" stroke-width="1.2" stroke-dasharray="3 2" />
-          <text x="50" y="47" text-anchor="middle" fill="#f3d88c" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25" letter-spacing="1">V2B</text>
-          <path d="M32 70H68M36 70V58M45 70V58M55 70V58M64 70V58M30 58L50 49L70 58H30Z" stroke="#e2be62" stroke-width="2" stroke-linejoin="round" />
-        </svg>
-        <div class="leading-tight">
-          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-gold-300">V2B Realty's</span>
-          <span class="block text-[11px] uppercase tracking-[0.2em] text-slate-400">Vision &bull; Value &bull; Victory</span>
-        </div>
+<body>
+
+  <!-- Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="V2B Realty" class="brand-logo" onerror="this.style.display='none'" />
+        <span>V2B Realty Private Limited</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-gold-300 transition-colors">Services</a>
-        <a href="#expertise" class="hover:text-gold-300 transition-colors">Expertise</a>
-        <a href="#leadership" class="hover:text-gold-300 transition-colors">Leadership</a>
-        <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
-          Connect With Us
-        </a>
+      <nav class="nav-links">
+        <a href="#vision">Vision</a>
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#contact" class="btn-pill btn-outline" style="padding: 8px 20px;">Let's Talk</a>
       </nav>
-
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl border border-gold-500/30 text-gold-300 hover:bg-navy-800">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-gold-500/20 px-4 py-4 space-y-2">
-      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Services</a>
-      <a href="#expertise" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Expertise</a>
-      <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Leadership</a>
-      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-center font-semibold bg-gold-400 text-navy-950">Connect With Us</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero-pattern relative py-16 sm:py-24 lg:py-28 border-b border-gold-500/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/30 text-gold-300 text-xs sm:text-sm tracking-wide">
-            <span>Greetings from V2B Realty's!</span>
-          </div>
+  <!-- Hero Split Section -->
+  <section id="top" class="split-section">
+    <div class="split-content">
+      <div class="split-brand">V2B Realty<br />Private Limited</div>
+      <h1 class="hero-title">Vision. Value.<br />Victory.</h1>
+      <p class="hero-sub">
+        Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.
+        Strategic residential and commercial real estate advisory across Bangalore and major Indian markets.
+      </p>
+      <div class="btn-group">
+        <a href="#expertise" class="btn-pill btn-outline">Explore Mandates</a>
+        <button type="button" class="btn-pill btn-solid" onclick="openModal('General Real Estate Mandate')">Request Advisory</button>
+      </div>
+    </div>
+    <div class="split-image">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Luxury modern interior" />
+    </div>
+  </section>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-            Vision. Value. Victory.
-            <span class="block gold-gradient-text mt-1">Your Trusted Real Estate Partner.</span>
-          </h1>
+  <!-- Vision Split Section -->
+  <section id="vision" class="split-section">
+    <div class="split-image">
+      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80" alt="Architectural lounge" />
+    </div>
+    <div class="split-content">
+      <h2 class="vision-title">Our vision is to be the most trusted and respected real estate advisory in India.</h2>
+      <div>
+        <button type="button" class="btn-pill btn-outline" onclick="openModal('Connect with Lakshmipathi Bandi')">Contact Us</button>
+      </div>
+    </div>
+  </section>
 
-          <p class="text-sm sm:text-base font-medium tracking-wider uppercase text-gold-400/90">
-            Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence
-          </p>
-
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Looking for the right real estate partner—not just another property consultant? At V2B Realty's, we help individuals, investors, and businesses with reliable residential and commercial real estate solutions across <strong class="text-white font-semibold">Bangalore and major cities in India</strong>.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-            <a href="#contact" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-base hover:brightness-110 transition-all shadow-xl shadow-gold-500/20">
-              Schedule a Brief Discussion
-            </a>
-            <a href="#expertise" class="px-7 py-3.5 rounded-xl bg-navy-800/80 border border-gold-500/35 text-gold-200 font-medium text-base hover:bg-navy-700 transition-all">
-              Explore Our Expertise
-            </a>
-          </div>
+  <!-- Core Services -->
+  <section id="services" class="showcase-section alt">
+    <div class="container">
+      <h2 class="section-heading">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-item">
+          <h3>Strategic Property Advisory</h3>
+          <p>Requirement-focused guidance for individuals, investors, and enterprises planning immediate acquisitions or long-term expansion.</p>
         </div>
-
-        <!-- Emblem Showcase Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-md rounded-3xl bg-navy-900/90 border border-gold-500/30 p-6 sm:p-8 gold-border-glow text-center">
-            <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 shadow-2xl">
-              <div class="w-full h-full rounded-full bg-navy-950 flex flex-col items-center justify-center px-4 border-2 border-navy-800 relative">
-                <div class="absolute inset-2 rounded-full border border-gold-400/35 pointer-events-none"></div>
-                <span class="text-[11px] uppercase tracking-[0.25em] text-gold-400 mb-1">V2B Realty's</span>
-                <span class="font-serif text-5xl font-bold text-gold-300 tracking-wider">V2B</span>
-                <svg class="w-16 h-10 my-2 text-gold-400" viewBox="0 0 80 44" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M8 38H72M14 38V20M26 38V20M40 38V20M54 38V20M66 38V20M6 20L40 6L74 20H6Z" stroke-linejoin="round" />
-                </svg>
-                <span class="text-[10px] uppercase tracking-[0.18em] text-gold-200/90">Vision &bull; Value &bull; Victory</span>
-              </div>
-            </div>
-            <p class="mt-6 text-sm text-slate-300 leading-relaxed">
-              Our focus is to understand your requirements and deliver the right real estate solutions with <span class="text-gold-300 font-medium">transparency and professionalism</span>.
-            </p>
-          </div>
+        <div class="service-item">
+          <h3>Curated Property Sourcing</h3>
+          <p>Handpicked residential and commercial opportunities across Bangalore and high-growth Indian real estate corridors.</p>
+        </div>
+        <div class="service-item">
+          <h3>End-to-End Transaction Management</h3>
+          <p>Transparent coordination across shortlisting, negotiation, legal documentation, and final closure.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Our Services -->
-    <section id="services" class="py-20 sm:py-24 bg-navy-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">What We Deliver</span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Our Services</h2>
-          <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4 rounded-full"></div>
+  <!-- Expertise / Asset Classes -->
+  <section id="expertise" class="showcase-section">
+    <div class="container">
+      <h2 class="section-heading">Our Expertise</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" type="button" data-filter="all">All Asset Classes</button>
+        <button class="filter-btn" type="button" data-filter="residential">Residential</button>
+        <button class="filter-btn" type="button" data-filter="commercial">Commercial &amp; BTS</button>
+      </div>
+
+      <div class="property-grid">
+        <article class="property-card" data-category="residential">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Luxury Villas" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Residential</span>
+            <div class="property-title">Villas &amp; Duplexes</div>
+            <div class="property-specs">Buying &bull; Selling &bull; Leasing</div>
+            <button type="button" class="property-action" onclick="openModal('Residential Villas & Duplexes')">Request Dossier</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-category="residential">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Apartments & Independent Houses" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Residential</span>
+            <div class="property-title">Apartments &amp; Houses</div>
+            <div class="property-specs">Gated Communities &bull; Prime Locations</div>
+            <button type="button" class="property-action" onclick="openModal('Apartments & Independent Houses')">Request Dossier</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-category="residential">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Residential Plots" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Residential</span>
+            <div class="property-title">Plots &amp; Residential Land</div>
+            <div class="property-specs">Clear Title &bull; High-Growth Corridors</div>
+            <button type="button" class="property-action" onclick="openModal('Plots & Residential Land')">Request Dossier</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-category="commercial">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Office Spaces & Retail" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Commercial</span>
+            <div class="property-title">Office, Retail &amp; Co-working</div>
+            <div class="property-specs">Grade-A Spaces &bull; Enterprise Leasing</div>
+            <button type="button" class="property-action" onclick="openModal('Office, Retail & Co-working')">Request Dossier</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-category="commercial">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Warehouses & Logistics" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Commercial</span>
+            <div class="property-title">Warehouses &amp; Logistics</div>
+            <div class="property-specs">Industrial Parks &bull; Built-to-Suit (BTS)</div>
+            <button type="button" class="property-action" onclick="openModal('Warehouses & Built-to-Suit (BTS)')">Request Dossier</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-category="commercial">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Hotels & Hospitals" />
+          </div>
+          <div class="property-meta">
+            <span class="property-type">Commercial</span>
+            <div class="property-title">Hotels, Hospitals &amp; Land</div>
+            <div class="property-specs">Hospitality &bull; Healthcare &bull; Co-living</div>
+            <button type="button" class="property-action" onclick="openModal('Hotels, Hospitals & Commercial Land')">Request Dossier</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership & Client Values Band -->
+  <section class="testimonial-band">
+    <div class="container">
+      <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Leadership &amp; Values</h2>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Our focus is to understand your requirements and deliver the right real estate solutions with transparency and professionalism.</p>
+          <span class="quote-author">— Lakshmipathi Bandi, Founder &amp; CEO</span>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">Strategic Property Advisory</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Portfolio guidance, market intelligence, and location feasibility tailored to immediate needs and long-term expansion plans.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0zM10 10.5l2-1.5 2 1.5V14h-4v-3.5z" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">Curated Property Sourcing</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Verified residential and commercial opportunities handpicked across Bangalore and key Indian growth corridors.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">End-to-End Transaction Management</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Seamless coordination from evaluation and negotiation to documentation and closure with complete transparency.
-            </p>
-          </div>
+        <div class="quote-card">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Built on Honesty, Guided by Integrity, and Driven by Excellence across every residential and commercial mandate.</p>
+          <span class="quote-author">— V2B Realty's Core Ethos</span>
+        </div>
+        <div class="quote-card">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Whether your requirement is immediate or part of your future plans, we deliver solutions designed for long-term value.</p>
+          <span class="quote-author">— Bangalore &amp; Pan-India Desk</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Our Expertise -->
-    <section id="expertise" class="py-20 sm:py-24 bg-navy-900/60 border-y border-gold-500/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Asset Classes</span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Our Expertise</h2>
-          <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4 rounded-full"></div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- Residential -->
-          <div class="rounded-3xl bg-navy-950/90 border border-gold-500/30 p-7 sm:p-9">
-            <div class="flex items-center gap-4 mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 text-xl">
-                🏠
-              </div>
-              <div>
-                <h3 class="font-serif text-3xl font-bold text-gold-300">Residential</h3>
-                <p class="text-xs uppercase tracking-widest text-slate-400">Buying, Selling &amp; Leasing</p>
-              </div>
+  <!-- Footer: Let's Talk / Business Hours -->
+  <footer id="contact" class="footer-section">
+    <div class="container">
+      <div class="split-brand" style="margin-bottom: 16px;">V2B Realty<br />Private Limited</div>
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Let's Talk</h2>
+          <div class="contact-stack">
+            <div class="contact-pill">
+              <span>Bangalore &amp; Major Cities in India</span>
             </div>
-            <div class="flex flex-wrap gap-2.5">
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Buying, Selling &amp; Leasing</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Villas</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Apartments</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Independent Houses</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Duplexes</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Plots &amp; Residential Land</span>
-            </div>
-          </div>
-
-          <!-- Commercial -->
-          <div class="rounded-3xl bg-navy-950/90 border border-gold-500/30 p-7 sm:p-9">
-            <div class="flex items-center gap-4 mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 text-xl">
-                🏢
-              </div>
-              <div>
-                <h3 class="font-serif text-3xl font-bold text-gold-300">Commercial</h3>
-                <p class="text-xs uppercase tracking-widest text-slate-400">Enterprise &amp; Institutional</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Office Spaces</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Retail</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Warehouses &amp; Logistics</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Co-working &amp; Co-living</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Hotels</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Hospitals</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Commercial Land</span>
-              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Built-to-Suit (BTS)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership & Contact -->
-    <section id="contact" class="py-20 sm:py-24 bg-navy-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- Leadership Card -->
-        <div id="leadership" class="lg:col-span-5 rounded-3xl bg-navy-900/90 border border-gold-500/30 p-7 sm:p-9 space-y-6">
-          <span class="inline-block text-xs uppercase tracking-[0.22em] text-gold-400 font-semibold">Leadership</span>
-          <div>
-            <p class="text-sm text-slate-400">Best Regards,</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Lakshmipathi Bandi</h2>
-            <p class="text-gold-300 font-medium mt-1">Founder &amp; CEO | V2B Realty's</p>
-          </div>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether your requirement is immediate or part of your future plans, we'd welcome the opportunity to discuss how V2B Realty's can add value.
-          </p>
-          <div class="p-4 rounded-2xl bg-navy-950 border border-gold-500/25 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <a href="mailto:v2brealtyprivatelimited@gmail.com" class="text-sm sm:text-base text-gold-300 hover:underline break-all">
-                ✉️ v2brealtyprivatelimited@gmail.com
-              </a>
-              <button id="copy-email-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-xs font-medium text-gold-200 transition-colors">
-                Copy
-              </button>
-            </div>
-            <p id="copy-status" class="text-xs text-emerald-400 hidden">Email copied to clipboard.</p>
-          </div>
-        </div>
-
-        <!-- Requirement Form -->
-        <div class="lg:col-span-7 rounded-3xl bg-navy-900/90 border border-gold-500/30 p-7 sm:p-9">
-          <h3 class="font-serif text-3xl font-bold text-white mb-2">Share Your Requirement</h3>
-          <p class="text-slate-300 text-sm sm:text-base mb-6">
-            Kindly share your contact details or connect us with the appropriate person for a brief discussion.
-          </p>
-
-          <form id="inquiry-form" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="name" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Your Name *</label>
-                <input id="name" name="name" type="text" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
-              </div>
-              <div>
-                <label for="phone" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Phone / WhatsApp *</label>
-                <input id="phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="email" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Email Address</label>
-                <input id="email" name="email" type="email" placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
-              </div>
-              <div>
-                <label for="category" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Requirement Type *</label>
-                <select id="category" name="category" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white focus:outline-none focus:border-gold-400">
-                  <option value="Residential – Buying, Selling & Leasing">Residential – Buying, Selling &amp; Leasing</option>
-                  <option value="Residential – Villas / Apartments / Plots">Residential – Villas / Apartments / Plots</option>
-                  <option value="Commercial – Office / Retail / Co-working">Commercial – Office / Retail / Co-working</option>
-                  <option value="Commercial – Warehouses / Logistics / BTS">Commercial – Warehouses / Logistics / BTS</option>
-                  <option value="Commercial Land / Hospitality / Healthcare">Commercial Land / Hospitality / Healthcare</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="location" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Preferred City / Location</label>
-              <input id="location" name="location" type="text" placeholder="e.g., Bangalore, Hyderabad, Chennai..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
-            </div>
-
-            <div>
-              <label for="details" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Requirement Details</label>
-              <textarea id="details" name="details" rows="4" placeholder="Share size, budget range, timeline, or any specific preferences..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-base hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
-              Send Requirement via Email
+            <button type="button" class="contact-pill" onclick="copyEmail()">
+              <span>v2brealtyprivatelimited@gmail.com</span>
+              <span id="copyLabel" style="font-size: 0.75rem; opacity: 0.8;">Copy</span>
             </button>
-            <p class="text-xs text-slate-400 text-center">
-              Clicking submit opens your email app with a pre-filled draft addressed to v2brealtyprivatelimited@gmail.com.
-            </p>
-          </form>
+            <button type="button" class="contact-pill" onclick="openModal('Direct Advisory Discussion')">
+              <span>Schedule a Brief Discussion</span>
+              <span>&rarr;</span>
+            </button>
+            <div class="social-pill">
+              <span>FOUNDER &amp; CEO</span>
+              <span>Lakshmipathi Bandi</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Business Hours</h2>
+          <div class="hours-card">
+            <strong>Monday to Friday</strong>
+            9:00 am to 6:00 pm
+            <strong>Saturday</strong>
+            9:00 am to 12 noon
+            <strong>Sunday</strong>
+            By appointment only.
+          </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-gold-500/20 bg-navy-950 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-      <p>&copy; <span id="year"></span> V2B Realty Private Limited. All rights reserved.</p>
-      <p class="text-gold-300/90 font-serif text-base tracking-wide">Vision. Value. Victory.</p>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> V2B Realty Private Limited. All rights reserved.</span>
+        <span>Vision. Value. Victory.</span>
+      </div>
     </div>
   </footer>
 
+  <!-- Inquiry Modal -->
+  <div id="inquiryModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Request Advisory</h3>
+      <p>Share your requirement and we'll prepare a pre-filled email draft for Lakshmipathi Bandi.</p>
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label for="m-name">Your Name</label>
+          <input id="m-name" type="text" required placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label for="m-phone">Phone / WhatsApp</label>
+          <input id="m-phone" type="tel" required placeholder="+91 98XXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="m-mandate">Mandate / Interest</label>
+          <input id="m-mandate" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="m-notes">Brief Notes</label>
+          <textarea id="m-notes" rows="3" placeholder="Location, size, budget, or timeline..."></textarea>
+        </div>
+        <button type="submit" class="btn-pill btn-solid" style="width: 100%;">Open Email Draft</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // Set current year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    // Expertise Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const propertyCards = document.querySelectorAll('.property-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        propertyCards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
     });
 
-    // Copy email button
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyStatus = document.getElementById('copy-status');
-    copyBtn.addEventListener('click', async () => {
+    // Copy Email
+    async function copyEmail() {
       const email = 'v2brealtyprivatelimited@gmail.com';
+      const label = document.getElementById('copyLabel');
       try {
         await navigator.clipboard.writeText(email);
-        copyStatus.classList.remove('hidden');
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => {
-          copyStatus.classList.add('hidden');
-          copyBtn.textContent = 'Copy';
-        }, 2500);
+        label.textContent = 'Copied!';
+        setTimeout(() => (label.textContent = 'Copy'), 2200);
       } catch {
         window.prompt('Copy email address:', email);
       }
+    }
+
+    // Modal
+    const modal = document.getElementById('inquiryModal');
+    const mandateInput = document.getElementById('m-mandate');
+
+    function openModal(mandate) {
+      mandateInput.value = mandate || 'General Inquiry';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
 
-    // Automated email-draft form submission
-    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim() || 'Not provided';
-      const category = document.getElementById('category').value;
-      const location = document.getElementById('location').value.trim() || 'Not specified';
-      const details = document.getElementById('details').value.trim() || 'No additional notes';
+      const name = document.getElementById('m-name').value.trim();
+      const phone = document.getElementById('m-phone').value.trim();
+      const mandate = mandateInput.value.trim();
+      const notes = document.getElementById('m-notes').value.trim() || 'N/A';
 
-      const subject = encodeURIComponent(`V2B Realty Inquiry: ${category} (${name})`);
+      const subject = encodeURIComponent(`V2B Realty Inquiry: ${mandate} (${name})`);
       const body = encodeURIComponent(
-        `Greetings V2B Realty's Team,\n\n` +
-        `Name: ${name}\n` +
-        `Phone / WhatsApp: ${phone}\n` +
-        `Email: ${email}\n` +
-        `Requirement Type: ${category}\n` +
-        `Preferred Location: ${location}\n\n` +
-        `Details:\n${details}\n`
+        `Greetings V2B Realty's Team,\n\nName: ${name}\nPhone/WhatsApp: ${phone}\nMandate: ${mandate}\nNotes: ${notes}`
       );
-
       window.location.href = `mailto:v2brealtyprivatelimited@gmail.com?subject=${subject}&body=${body}`;
+      closeModal();
     });
   </script>
 </body>
