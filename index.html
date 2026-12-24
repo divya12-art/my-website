@@ -1,82 +1,406 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V2B Realty Private Limited</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>V2B Realty Private Limited | Vision. Value. Victory.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070d19',
+              900: '#0b162c',
+              800: '#112240',
+              700: '#1b335c',
+            },
+            gold: {
+              300: '#f3d88c',
+              400: '#e2be62',
+              500: '#c9a243',
+              600: '#a6812c',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3d88c 0%, #c9a243 55%, #f5e2a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(201, 162, 67, 0.35), 0 18px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201, 162, 67, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(27, 51, 92, 0.55) 0%, transparent 50%),
+        linear-gradient(180deg, #070d19 0%, #0b162c 60%, #070d19 100%);
+    }
+  </style>
 </head>
-<body>
-  <header class="hero">
-    <img src="logo.png" alt="V2B Realty Private Limited Logo" class="logo" />
-    <p class="eyebrow">Greetings from V2B Realty's!</p>
-    <h1>Vision. Value. Victory.</h1>
-    <p class="pillars">Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.</p>
-    <p class="lead">
-      Looking for the right real estate partner—not just another property consultant?
-      At V2B Realty's, we help individuals, investors, and businesses with reliable
-      residential and commercial real estate solutions across Bangalore and major cities in India.
-    </p>
-    <a href="#contact" class="cta-btn">Request a Discussion</a>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" aria-label="V2B Realty's Crest">
+          <circle cx="50" cy="50" r="46" fill="#0b162c" stroke="#d4af52" stroke-width="3.5" />
+          <circle cx="50" cy="50" r="40" stroke="#d4af52" stroke-width="1.2" stroke-dasharray="3 2" />
+          <text x="50" y="47" text-anchor="middle" fill="#f3d88c" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25" letter-spacing="1">V2B</text>
+          <path d="M32 70H68M36 70V58M45 70V58M55 70V58M64 70V58M30 58L50 49L70 58H30Z" stroke="#e2be62" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-gold-300">V2B Realty's</span>
+          <span class="block text-[11px] uppercase tracking-[0.2em] text-slate-400">Vision &bull; Value &bull; Victory</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-gold-300 transition-colors">Services</a>
+        <a href="#expertise" class="hover:text-gold-300 transition-colors">Expertise</a>
+        <a href="#leadership" class="hover:text-gold-300 transition-colors">Leadership</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
+          Connect With Us
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl border border-gold-500/30 text-gold-300 hover:bg-navy-800">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-gold-500/20 px-4 py-4 space-y-2">
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Services</a>
+      <a href="#expertise" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Expertise</a>
+      <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300">Leadership</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-center font-semibold bg-gold-400 text-navy-950">Connect With Us</a>
+    </div>
   </header>
 
-  <main>
-    <section class="section">
-      <h2>Our Services</h2>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Strategic Property Advisory</h3>
-          <p>Requirement-focused guidance for immediate needs and long-term portfolios.</p>
-        </article>
-        <article class="card">
-          <h3>Curated Property Sourcing</h3>
-          <p>Vetted residential and commercial opportunities matched to your goals.</p>
-        </article>
-        <article class="card">
-          <h3>End-to-End Transaction Management</h3>
-          <p>Transparent, professional coordination from shortlisting to closure.</p>
-        </article>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-pattern relative py-16 sm:py-24 lg:py-28 border-b border-gold-500/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/30 text-gold-300 text-xs sm:text-sm tracking-wide">
+            <span>Greetings from V2B Realty's!</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            Vision. Value. Victory.
+            <span class="block gold-gradient-text mt-1">Your Trusted Real Estate Partner.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base font-medium tracking-wider uppercase text-gold-400/90">
+            Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence
+          </p>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Looking for the right real estate partner—not just another property consultant? At V2B Realty's, we help individuals, investors, and businesses with reliable residential and commercial real estate solutions across <strong class="text-white font-semibold">Bangalore and major cities in India</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+            <a href="#contact" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-base hover:brightness-110 transition-all shadow-xl shadow-gold-500/20">
+              Schedule a Brief Discussion
+            </a>
+            <a href="#expertise" class="px-7 py-3.5 rounded-xl bg-navy-800/80 border border-gold-500/35 text-gold-200 font-medium text-base hover:bg-navy-700 transition-all">
+              Explore Our Expertise
+            </a>
+          </div>
+        </div>
+
+        <!-- Emblem Showcase Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md rounded-3xl bg-navy-900/90 border border-gold-500/30 p-6 sm:p-8 gold-border-glow text-center">
+            <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 shadow-2xl">
+              <div class="w-full h-full rounded-full bg-navy-950 flex flex-col items-center justify-center px-4 border-2 border-navy-800 relative">
+                <div class="absolute inset-2 rounded-full border border-gold-400/35 pointer-events-none"></div>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-gold-400 mb-1">V2B Realty's</span>
+                <span class="font-serif text-5xl font-bold text-gold-300 tracking-wider">V2B</span>
+                <svg class="w-16 h-10 my-2 text-gold-400" viewBox="0 0 80 44" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 38H72M14 38V20M26 38V20M40 38V20M54 38V20M66 38V20M6 20L40 6L74 20H6Z" stroke-linejoin="round" />
+                </svg>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-gold-200/90">Vision &bull; Value &bull; Victory</span>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-slate-300 leading-relaxed">
+              Our focus is to understand your requirements and deliver the right real estate solutions with <span class="text-gold-300 font-medium">transparency and professionalism</span>.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Our Expertise</h2>
-      <div class="grid-2">
-        <article class="card">
-          <h3>Residential</h3>
-          <ul>
-            <li>Buying, Selling &amp; Leasing</li>
-            <li>Villas | Apartments | Independent Houses</li>
-            <li>Duplexes | Plots &amp; Residential Land</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Commercial</h3>
-          <ul>
-            <li>Office Spaces | Retail</li>
-            <li>Warehouses &amp; Logistics</li>
-            <li>Co-working &amp; Co-living</li>
-            <li>Hotels | Hospitals</li>
-            <li>Commercial Land | Built-to-Suit (BTS)</li>
-          </ul>
-        </article>
+    <!-- Our Services -->
+    <section id="services" class="py-20 sm:py-24 bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">What We Deliver</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Our Services</h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">Strategic Property Advisory</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Portfolio guidance, market intelligence, and location feasibility tailored to immediate needs and long-term expansion plans.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0zM10 10.5l2-1.5 2 1.5V14h-4v-3.5z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">Curated Property Sourcing</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Verified residential and commercial opportunities handpicked across Bangalore and key Indian growth corridors.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navy-900/90 border border-gold-500/25 p-7 hover:border-gold-400/60 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gold-200 mb-3">End-to-End Transaction Management</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Seamless coordination from evaluation and negotiation to documentation and closure with complete transparency.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="section contact-box">
-      <h2>Connect With Us</h2>
-      <p>
-        Whether your requirement is immediate or part of your future plans, we'd welcome
-        the opportunity to discuss how V2B Realty's can add value.
-      </p>
-      <p class="signoff">
-        <strong>Lakshmipathi Bandi</strong><br />
-        Founder &amp; CEO | V2B Realty's<br />
-        <a href="mailto:v2brealtyprivatelimited@gmail.com">v2brealtyprivatelimited@gmail.com</a>
-      </p>
+    <!-- Our Expertise -->
+    <section id="expertise" class="py-20 sm:py-24 bg-navy-900/60 border-y border-gold-500/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Asset Classes</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Our Expertise</h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Residential -->
+          <div class="rounded-3xl bg-navy-950/90 border border-gold-500/30 p-7 sm:p-9">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 text-xl">
+                🏠
+              </div>
+              <div>
+                <h3 class="font-serif text-3xl font-bold text-gold-300">Residential</h3>
+                <p class="text-xs uppercase tracking-widest text-slate-400">Buying, Selling &amp; Leasing</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Buying, Selling &amp; Leasing</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Villas</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Apartments</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Independent Houses</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Duplexes</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Plots &amp; Residential Land</span>
+            </div>
+          </div>
+
+          <!-- Commercial -->
+          <div class="rounded-3xl bg-navy-950/90 border border-gold-500/30 p-7 sm:p-9">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 text-xl">
+                🏢
+              </div>
+              <div>
+                <h3 class="font-serif text-3xl font-bold text-gold-300">Commercial</h3>
+                <p class="text-xs uppercase tracking-widest text-slate-400">Enterprise &amp; Institutional</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Office Spaces</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Retail</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Warehouses &amp; Logistics</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Co-working &amp; Co-living</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Hotels</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Hospitals</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Commercial Land</span>
+              <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-gold-500/20 text-sm text-slate-200">Built-to-Suit (BTS)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Contact -->
+    <section id="contact" class="py-20 sm:py-24 bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Leadership Card -->
+        <div id="leadership" class="lg:col-span-5 rounded-3xl bg-navy-900/90 border border-gold-500/30 p-7 sm:p-9 space-y-6">
+          <span class="inline-block text-xs uppercase tracking-[0.22em] text-gold-400 font-semibold">Leadership</span>
+          <div>
+            <p class="text-sm text-slate-400">Best Regards,</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Lakshmipathi Bandi</h2>
+            <p class="text-gold-300 font-medium mt-1">Founder &amp; CEO | V2B Realty's</p>
+          </div>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Whether your requirement is immediate or part of your future plans, we'd welcome the opportunity to discuss how V2B Realty's can add value.
+          </p>
+          <div class="p-4 rounded-2xl bg-navy-950 border border-gold-500/25 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <a href="mailto:v2brealtyprivatelimited@gmail.com" class="text-sm sm:text-base text-gold-300 hover:underline break-all">
+                ✉️ v2brealtyprivatelimited@gmail.com
+              </a>
+              <button id="copy-email-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-xs font-medium text-gold-200 transition-colors">
+                Copy
+              </button>
+            </div>
+            <p id="copy-status" class="text-xs text-emerald-400 hidden">Email copied to clipboard.</p>
+          </div>
+        </div>
+
+        <!-- Requirement Form -->
+        <div class="lg:col-span-7 rounded-3xl bg-navy-900/90 border border-gold-500/30 p-7 sm:p-9">
+          <h3 class="font-serif text-3xl font-bold text-white mb-2">Share Your Requirement</h3>
+          <p class="text-slate-300 text-sm sm:text-base mb-6">
+            Kindly share your contact details or connect us with the appropriate person for a brief discussion.
+          </p>
+
+          <form id="inquiry-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Your Name *</label>
+                <input id="name" name="name" type="text" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+              </div>
+              <div>
+                <label for="phone" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Phone / WhatsApp *</label>
+                <input id="phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+              </div>
+              <div>
+                <label for="category" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Requirement Type *</label>
+                <select id="category" name="category" required class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white focus:outline-none focus:border-gold-400">
+                  <option value="Residential – Buying, Selling & Leasing">Residential – Buying, Selling &amp; Leasing</option>
+                  <option value="Residential – Villas / Apartments / Plots">Residential – Villas / Apartments / Plots</option>
+                  <option value="Commercial – Office / Retail / Co-working">Commercial – Office / Retail / Co-working</option>
+                  <option value="Commercial – Warehouses / Logistics / BTS">Commercial – Warehouses / Logistics / BTS</option>
+                  <option value="Commercial Land / Hospitality / Healthcare">Commercial Land / Hospitality / Healthcare</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="location" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Preferred City / Location</label>
+              <input id="location" name="location" type="text" placeholder="e.g., Bangalore, Hyderabad, Chennai..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+            </div>
+
+            <div>
+              <label for="details" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Requirement Details</label>
+              <textarea id="details" name="details" rows="4" placeholder="Share size, budget range, timeline, or any specific preferences..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-base hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
+              Send Requirement via Email
+            </button>
+            <p class="text-xs text-slate-400 text-center">
+              Clicking submit opens your email app with a pre-filled draft addressed to v2brealtyprivatelimited@gmail.com.
+            </p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <!-- Footer -->
+  <footer class="border-t border-gold-500/20 bg-navy-950 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>&copy; <span id="year"></span> V2B Realty Private Limited. All rights reserved.</p>
+      <p class="text-gold-300/90 font-serif text-base tracking-wide">Vision. Value. Victory.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy email button
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyStatus = document.getElementById('copy-status');
+    copyBtn.addEventListener('click', async () => {
+      const email = 'v2brealtyprivatelimited@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.classList.remove('hidden');
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => {
+          copyStatus.classList.add('hidden');
+          copyBtn.textContent = 'Copy';
+        }, 2500);
+      } catch {
+        window.prompt('Copy email address:', email);
+      }
+    });
+
+    // Automated email-draft form submission
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim() || 'Not provided';
+      const category = document.getElementById('category').value;
+      const location = document.getElementById('location').value.trim() || 'Not specified';
+      const details = document.getElementById('details').value.trim() || 'No additional notes';
+
+      const subject = encodeURIComponent(`V2B Realty Inquiry: ${category} (${name})`);
+      const body = encodeURIComponent(
+        `Greetings V2B Realty's Team,\n\n` +
+        `Name: ${name}\n` +
+        `Phone / WhatsApp: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Requirement Type: ${category}\n` +
+        `Preferred Location: ${location}\n\n` +
+        `Details:\n${details}\n`
+      );
+
+      window.location.href = `mailto:v2brealtyprivatelimited@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
