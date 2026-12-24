@@ -58,22 +58,26 @@ body {
 }
 
 .brand-logo {
-  height: 40px;
+  display: none;
+  height: 42px;
   width: auto;
+  object-fit: contain;
+  border-radius: 6px;
   background: var(--ivory);
   padding: 4px 8px;
-  border-radius: 6px;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--brass);
-  border-radius: 6px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.brand-logo.is-loaded {
+  display: block;
+}
+
+.brand-logo.is-loaded + .brand-svg {
+  display: none;
+}
+
+.brand-svg {
+  color: var(--brass-bright);
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -171,6 +175,34 @@ h2 {
   color: var(--muted);
   margin: 18px 0 14px;
   font-size: 0.96rem;
+}
+
+.logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 18px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: rgba(27, 29, 25, 0.72);
+  color: var(--brass-bright);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.lockup-img {
+  display: none;
+  height: 36px;
+  width: auto;
+  background: var(--ivory);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.lockup-img.is-loaded {
+  display: block;
 }
 
 .lead {

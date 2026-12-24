@@ -15,11 +15,16 @@
       <a href="#top" class="brand">
         <img
           src="logo.png"
-          alt="V2B Realty Private Limited"
+          alt="V2B Realty Private Limited Logo"
           class="brand-logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          onload="this.classList.add('is-loaded');"
+          onerror="this.remove();"
         />
-        <span class="brand-mark" style="display:none;">V2B</span>
+        <svg class="brand-svg" viewBox="0 0 64 40" width="56" height="35" aria-hidden="true">
+          <path d="M8 34L20 12l12 22H8zm24 0l10-18 14 18H32z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M22 12V6h8v12" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="2" y1="37" x2="62" y2="37" stroke="currentColor" stroke-width="2" />
+        </svg>
         <span class="brand-text">
           <strong>V2B Realty</strong>
           <small>Private Limited</small>
@@ -42,6 +47,16 @@
         <p class="eyebrow">Greetings from V2B Realty's</p>
         <h1>Vision.<br />Value.<br />Victory.</h1>
         <p class="pillars">Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.</p>
+        <div class="logo-lockup">
+          <img
+            src="logo.png"
+            alt="V2B Realty Private Limited"
+            class="lockup-img"
+            onload="this.classList.add('is-loaded');"
+            onerror="this.remove();"
+          />
+          <span>V2B REALTY PRIVATE LIMITED</span>
+        </div>
         <p class="lead">
           Looking for the right real estate partner—not just another property consultant?
           We advise individuals, investors, and enterprises across Bangalore and major Indian cities.
