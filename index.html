@@ -6,821 +6,710 @@
   <title>V2B Realty Private Limited | Vision. Value. Victory.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-olive: #252723;
-      --bg-olive-deep: #1e201c;
-      --brass: #b6955a;
-      --brass-light: #c9a96e;
-      --brass-muted: rgba(182, 149, 90, 0.35);
-      --text-cream: #e8e2d5;
-      --text-muted: #b0a999;
+      --bg: #1a1c18;
+      --bg-elev: #222520;
+      --surface: #292d26;
+      --brass: #c8a464;
+      --brass-bright: #e4c68c;
+      --brass-line: rgba(200, 164, 100, 0.28);
+      --ivory: #f4efe6;
+      --sand: #b8b1a2;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-olive);
-      color: var(--brass-light);
+      background: var(--bg);
+      color: var(--ivory);
       font-family: var(--font-sans);
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4 {
       font-family: var(--font-serif);
       font-weight: 400;
-      color: var(--brass);
-      line-height: 1.1;
+      color: var(--brass-bright);
+      letter-spacing: -0.01em;
+      line-height: 1.06;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .container {
-      width: min(1240px, 92vw);
-      margin: 0 auto;
-    }
+    .container { width: min(1240px, 92vw); margin: 0 auto; }
 
-    /* Buttons */
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 32px;
-      border-radius: 9999px;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--brass);
-      color: var(--brass-light);
-    }
-
-    .btn-outline:hover {
-      background: rgba(182, 149, 90, 0.12);
-    }
-
-    .btn-solid {
-      background: var(--brass);
-      border: 1px solid var(--brass);
-      color: #1e201c;
-      font-weight: 500;
-    }
-
-    .btn-solid:hover {
-      background: var(--brass-light);
-    }
-
-    /* Top Brand Bar */
-    .topbar {
+    /* Header */
+    .header {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 40;
-      padding: 18px 0;
-      background: rgba(37, 39, 35, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(182, 149, 90, 0.16);
+      inset: 0 0 auto 0;
+      z-index: 50;
+      background: rgba(26, 28, 24, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--brass-line);
     }
 
-    .topbar-inner {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      height: 76px;
+      gap: 24px;
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--brass);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+      background: radial-gradient(circle at 30% 30%, rgba(228, 198, 140, 0.18), transparent 70%);
+    }
+
+    .brand-copy strong {
+      display: block;
       font-family: var(--font-serif);
       font-size: 1.25rem;
-      line-height: 1.15;
-      color: var(--brass-light);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      font-weight: 500;
+      color: var(--ivory);
+      line-height: 1.05;
     }
 
-    .brand-logo {
-      height: 36px;
-      width: auto;
-      border-radius: 4px;
-      background: #fff;
-      padding: 3px;
+    .brand-copy span {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
     }
 
-    .nav-links {
+    .nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 30px;
+      font-size: 0.85rem;
+      color: var(--sand);
+    }
+
+    .nav a:hover { color: var(--brass-bright); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
       font-size: 0.86rem;
-      letter-spacing: 0.04em;
-      color: var(--text-cream);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      border: 1px solid transparent;
     }
 
-    .nav-links a:hover {
-      color: var(--brass-light);
+    .btn-gold {
+      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
+      color: #171915;
+      font-weight: 600;
+      box-shadow: 0 12px 30px -10px rgba(200, 164, 100, 0.45);
     }
 
-    /* Split Hero Section */
-    .split-section {
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-ghost {
+      border-color: var(--brass-line);
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--brass);
+      background: rgba(200, 164, 100, 0.1);
+    }
+
+    /* Split Editorial Bands */
+    .split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.02fr 0.98fr;
       min-height: 92vh;
     }
 
-    .split-content {
+    .split-pane {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 120px 8% 80px;
-      background: var(--bg-olive);
+      padding: 124px 8% 84px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(200, 164, 100, 0.11), transparent 48%),
+        var(--bg);
     }
 
-    .split-brand {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--brass);
-      margin-bottom: 48px;
-      line-height: 1.2;
+      margin-bottom: 18px;
     }
 
-    .hero-title {
-      font-size: clamp(3rem, 5.2vw, 4.8rem);
-      color: var(--brass);
-      margin-bottom: 24px;
+    .hero-h1 {
+      font-size: clamp(3.3rem, 5.8vw, 5.4rem);
+      margin-bottom: 22px;
     }
 
-    .hero-sub {
-      color: var(--text-cream);
-      font-size: 0.98rem;
-      max-width: 44ch;
-      margin-bottom: 36px;
-      opacity: 0.88;
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--ivory);
+      font-weight: 400;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .lead {
+      color: var(--sand);
+      font-size: 1rem;
+      max-width: 46ch;
+      margin-bottom: 34px;
     }
 
-    .split-image {
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .split-media {
       position: relative;
       min-height: 460px;
       overflow: hidden;
-      background: #1a1c19;
     }
 
-    .split-image img {
+    .split-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: contrast(1.04) saturate(0.92);
     }
 
-    /* Vision Section */
-    .vision-title {
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
-      max-width: 14ch;
-      margin-bottom: 32px;
-      color: var(--brass);
+    .split-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(26, 28, 24, 0.35), transparent 35%);
+      pointer-events: none;
     }
 
-    /* Showcase Sections */
-    .showcase-section {
-      padding: 96px 0;
-      border-top: 1px solid rgba(182, 149, 90, 0.14);
+    /* Sections */
+    .section {
+      padding: 104px 0;
+      border-top: 1px solid var(--brass-line);
     }
 
-    .showcase-section.alt {
-      background: var(--bg-olive-deep);
+    .section.alt {
+      background:
+        radial-gradient(circle at 80% 0%, rgba(200, 164, 100, 0.08), transparent 45%),
+        var(--bg-elev);
     }
 
-    .section-heading {
-      text-align: center;
-      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-      margin-bottom: 22px;
-    }
-
-    .filter-bar {
+    .section-top {
       display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 48px;
       flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 52px;
     }
 
-    .filter-btn {
+    .section-top h2 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); }
+
+    /* Filters */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .chip {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-line);
       background: transparent;
-      border: 1px solid var(--brass-muted);
-      color: var(--text-cream);
-      padding: 8px 22px;
-      border-radius: 9999px;
-      font-size: 0.85rem;
+      color: var(--sand);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      border-color: var(--brass);
+    .chip.active, .chip:hover {
       background: var(--brass);
-      color: #1e201c;
-      font-weight: 500;
+      border-color: var(--brass);
+      color: #171915;
+      font-weight: 600;
     }
 
-    .property-grid {
+    /* Portfolio Cards */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 28px;
     }
 
-    .property-card {
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--brass-line);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .property-card.hidden {
-      display: none;
+    .card.hidden { display: none; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brass);
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.75);
     }
 
-    .property-img-wrap {
-      aspect-ratio: 4 / 3;
+    .card-thumb {
+      aspect-ratio: 16 / 11;
       overflow: hidden;
-      background: #1a1c19;
-      margin-bottom: 22px;
+      position: relative;
     }
 
-    .property-img-wrap img {
+    .card-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s ease;
     }
 
-    .property-card:hover .property-img-wrap img {
-      transform: scale(1.04);
-    }
+    .card:hover .card-thumb img { transform: scale(1.06); }
 
-    .property-meta {
-      border-top: 1px solid var(--brass-muted);
-      border-bottom: 1px solid var(--brass-muted);
-      padding: 22px 12px;
-      text-align: center;
-      flex: 1;
+    .card-body {
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       gap: 8px;
+      flex: 1;
     }
 
-    .property-type {
-      font-size: 0.82rem;
+    .card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--brass-light);
+      color: var(--brass);
     }
 
-    .property-title {
+    .card-body h3 { font-size: 1.75rem; color: var(--ivory); }
+
+    .card-specs { font-size: 0.88rem; color: var(--sand); }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--brass-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      background: none;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      cursor: pointer;
+    }
+
+    /* Services */
+    .service-card {
+      background: linear-gradient(180deg, rgba(41, 45, 38, 0.85), rgba(26, 28, 24, 0.85));
+      border: 1px solid var(--brass-line);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .service-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--brass);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .service-card h3 { font-size: 1.85rem; margin-bottom: 10px; }
+    .service-card p { color: var(--sand); font-size: 0.94rem; }
+
+    /* Leadership Band */
+    .band {
+      padding: 108px 0;
+      background:
+        linear-gradient(180deg, rgba(22, 24, 20, 0.88), rgba(22, 24, 20, 0.93)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+      border-top: 1px solid var(--brass-line);
+    }
+
+    .quote-box {
+      border-left: 1px solid var(--brass);
+      padding-left: 24px;
+    }
+
+    .quote-box p {
       font-family: var(--font-serif);
       font-size: 1.55rem;
+      line-height: 1.32;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+
+    .quote-box span {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--brass);
     }
 
-    .property-specs {
-      font-size: 0.85rem;
-      color: var(--text-cream);
-      opacity: 0.85;
-    }
-
-    .property-action {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: var(--brass-light);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      cursor: pointer;
-      background: none;
-      border: 0;
-      font-family: inherit;
-    }
-
-    /* Services Row */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-top: 48px;
-    }
-
-    .service-item {
-      border-top: 1px solid var(--brass);
-      padding-top: 24px;
-    }
-
-    .service-item h3 {
-      font-size: 1.75rem;
-      margin-bottom: 12px;
-    }
-
-    .service-item p {
-      color: var(--text-cream);
-      font-size: 0.92rem;
-      opacity: 0.85;
-    }
-
-    /* Testimonial / Leadership Band */
-    .testimonial-band {
-      position: relative;
-      padding: 110px 0;
-      background:
-        linear-gradient(rgba(30, 32, 28, 0.88), rgba(30, 32, 28, 0.92)),
-        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    }
-
-    .quote-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-      margin-top: 48px;
-    }
-
-    .quote-card {
-      border-top: 1px solid var(--brass-muted);
-      padding-top: 22px;
-      position: relative;
-    }
-
-    .quote-mark {
-      font-family: var(--font-serif);
-      font-size: 3rem;
-      line-height: 1;
-      color: var(--brass);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .quote-card p {
-      color: var(--text-cream);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-      opacity: 0.9;
-    }
-
-    .quote-author {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--brass-light);
-    }
-
-    /* Footer: Let's Talk / Business Hours */
-    .footer-section {
-      padding: 96px 0 60px;
-      background: var(--bg-olive);
-      border-top: 1px solid rgba(182, 149, 90, 0.16);
+    /* Footer */
+    .footer {
+      padding: 96px 0 54px;
+      background: var(--bg);
+      border-top: 1px solid var(--brass-line);
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
       align-items: start;
-      margin-top: 32px;
     }
 
-    .contact-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 400px;
-      margin-top: 28px;
-    }
+    .contact-list { display: grid; gap: 12px; margin-top: 24px; max-width: 460px; }
 
-    .contact-pill {
+    .contact-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      border-radius: 9999px;
-      border: 1px solid var(--brass);
-      color: var(--brass-light);
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--brass-line);
+      background: var(--surface);
+      color: var(--ivory);
       font-size: 0.92rem;
-      background: transparent;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .contact-pill:hover {
-      background: rgba(182, 149, 90, 0.1);
+    .contact-row:hover { border-color: var(--brass); }
+
+    .hours {
+      background: linear-gradient(155deg, var(--brass-bright), var(--brass));
+      color: #171915;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 60px -25px rgba(200, 164, 100, 0.35);
     }
 
-    .social-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 24px;
-      border-radius: 9999px;
-      background: var(--brass);
-      color: #1e201c;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-    }
+    .hours h3 { color: #171915; font-size: 2.2rem; margin-bottom: 18px; }
+    .hours p { font-size: 0.96rem; margin-bottom: 14px; }
+    .hours strong { display: block; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.14em; }
 
-    .hours-card {
-      background: var(--brass);
-      color: #1e201c;
-      border-radius: 28px;
-      padding: 36px 40px;
-      max-width: 380px;
-      margin-top: 28px;
-      font-size: 0.96rem;
-      line-height: 1.75;
-    }
-
-    .hours-card strong {
-      display: block;
-      margin-top: 8px;
-    }
-
-    .hours-card strong:first-child {
-      margin-top: 0;
-    }
-
-    .footer-bottom {
+    .foot-base {
       margin-top: 64px;
       padding-top: 24px;
-      border-top: 1px solid rgba(182, 149, 90, 0.16);
+      border-top: 1px solid var(--brass-line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 0.82rem;
-      color: var(--text-muted);
+      color: var(--sand);
     }
 
-    /* Inquiry Modal */
-    .modal-backdrop {
+    /* Modal */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 11, 10, 0.82);
-      backdrop-filter: blur(6px);
+      z-index: 100;
+      background: rgba(12, 13, 11, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
-    .modal-box {
-      background: var(--bg-olive);
+    .modal-card {
+      width: min(490px, 96vw);
+      background: var(--bg-elev);
       border: 1px solid var(--brass);
       border-radius: 20px;
-      padding: 36px;
-      width: min(480px, 96vw);
+      padding: 34px;
       position: relative;
     }
 
-    .modal-close {
+    .modal-x {
       position: absolute;
-      top: 16px;
+      top: 14px;
       right: 18px;
       background: none;
       border: 0;
-      color: var(--brass-light);
-      font-size: 1.6rem;
+      color: var(--brass-bright);
+      font-size: 1.7rem;
       cursor: pointer;
     }
 
-    .modal-box h3 {
-      font-size: 2rem;
-      margin-bottom: 8px;
-    }
-
-    .modal-box p {
-      color: var(--text-cream);
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-      opacity: 0.85;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
+    .field { margin-bottom: 14px; }
+    .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brass-light);
+      color: var(--brass);
       margin-bottom: 6px;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .field input, .field textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 10px;
-      border: 1px solid var(--brass-muted);
-      background: var(--bg-olive-deep);
-      color: var(--text-cream);
+      border: 1px solid var(--brass-line);
+      background: var(--bg);
+      color: var(--ivory);
       font-family: inherit;
-      font-size: 0.92rem;
     }
 
-    @media (max-width: 900px) {
-      .split-section,
-      .property-grid,
-      .services-grid,
-      .quote-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .split-content {
-        padding: 110px 6% 56px;
-      }
-
-      .nav-links {
-        display: none;
-      }
+    @media (max-width: 920px) {
+      .split, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      .split-pane { padding: 112px 6% 60px; }
+      .nav { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation -->
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <header class="header">
+    <div class="container header-inner">
       <a href="#top" class="brand">
-        <img src="logo.png" alt="V2B Realty" class="brand-logo" onerror="this.style.display='none'" />
-        <span>V2B Realty Private Limited</span>
+        <span class="crest">V2B</span>
+        <span class="brand-copy">
+          <strong>V2B Realty</strong>
+          <span>Private Limited</span>
+        </span>
       </a>
-      <nav class="nav-links">
-        <a href="#vision">Vision</a>
+      <nav class="nav">
         <a href="#services">Services</a>
         <a href="#expertise">Expertise</a>
-        <a href="#contact" class="btn-pill btn-outline" style="padding: 8px 20px;">Let's Talk</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact" class="btn btn-ghost" style="padding: 9px 20px;">Inquire</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Split Section -->
-  <section id="top" class="split-section">
-    <div class="split-content">
-      <div class="split-brand">V2B Realty<br />Private Limited</div>
-      <h1 class="hero-title">Vision. Value.<br />Victory.</h1>
-      <p class="hero-sub">
+  <section id="top" class="split">
+    <div class="split-pane">
+      <span class="eyebrow">Bangalore &bull; Pan-India Advisory</span>
+      <h1 class="hero-h1">Vision. Value.<br /><em>Victory.</em></h1>
+      <p class="lead">
         Built on Honesty &bull; Guided by Integrity &bull; Driven by Excellence.
-        Strategic residential and commercial real estate advisory across Bangalore and major Indian markets.
+        Bespoke residential acquisitions, commercial mandates, and built-to-suit execution.
       </p>
-      <div class="btn-group">
-        <a href="#expertise" class="btn-pill btn-outline">Explore Mandates</a>
-        <button type="button" class="btn-pill btn-solid" onclick="openModal('General Real Estate Mandate')">Request Advisory</button>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" onclick="openModal('Mandate Advisory')">Start a Discussion</button>
+        <a class="btn btn-ghost" href="#expertise">View Portfolio</a>
       </div>
     </div>
-    <div class="split-image">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Luxury modern interior" />
+    <div class="split-media">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Architectural residence" />
     </div>
   </section>
 
-  <!-- Vision Split Section -->
-  <section id="vision" class="split-section">
-    <div class="split-image">
-      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80" alt="Architectural lounge" />
-    </div>
-    <div class="split-content">
-      <h2 class="vision-title">Our vision is to be the most trusted and respected real estate advisory in India.</h2>
-      <div>
-        <button type="button" class="btn-pill btn-outline" onclick="openModal('Connect with Lakshmipathi Bandi')">Contact Us</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Services -->
-  <section id="services" class="showcase-section alt">
+  <section id="services" class="section alt">
     <div class="container">
-      <h2 class="section-heading">Our Services</h2>
-      <div class="services-grid">
-        <div class="service-item">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2>Our Services</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <span class="service-num">01</span>
           <h3>Strategic Property Advisory</h3>
-          <p>Requirement-focused guidance for individuals, investors, and enterprises planning immediate acquisitions or long-term expansion.</p>
+          <p>Feasibility, micro-market intelligence, and capital-aligned guidance for private clients and institutions.</p>
         </div>
-        <div class="service-item">
+        <div class="service-card">
+          <span class="service-num">02</span>
           <h3>Curated Property Sourcing</h3>
-          <p>Handpicked residential and commercial opportunities across Bangalore and high-growth Indian real estate corridors.</p>
+          <p>Vetted residential and commercial inventory across Bangalore and India's primary growth corridors.</p>
         </div>
-        <div class="service-item">
-          <h3>End-to-End Transaction Management</h3>
-          <p>Transparent coordination across shortlisting, negotiation, legal documentation, and final closure.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Expertise / Asset Classes -->
-  <section id="expertise" class="showcase-section">
-    <div class="container">
-      <h2 class="section-heading">Our Expertise</h2>
-      <div class="filter-bar">
-        <button class="filter-btn active" type="button" data-filter="all">All Asset Classes</button>
-        <button class="filter-btn" type="button" data-filter="residential">Residential</button>
-        <button class="filter-btn" type="button" data-filter="commercial">Commercial &amp; BTS</button>
-      </div>
-
-      <div class="property-grid">
-        <article class="property-card" data-category="residential">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Luxury Villas" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Residential</span>
-            <div class="property-title">Villas &amp; Duplexes</div>
-            <div class="property-specs">Buying &bull; Selling &bull; Leasing</div>
-            <button type="button" class="property-action" onclick="openModal('Residential Villas & Duplexes')">Request Dossier</button>
-          </div>
-        </article>
-
-        <article class="property-card" data-category="residential">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Apartments & Independent Houses" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Residential</span>
-            <div class="property-title">Apartments &amp; Houses</div>
-            <div class="property-specs">Gated Communities &bull; Prime Locations</div>
-            <button type="button" class="property-action" onclick="openModal('Apartments & Independent Houses')">Request Dossier</button>
-          </div>
-        </article>
-
-        <article class="property-card" data-category="residential">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Residential Plots" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Residential</span>
-            <div class="property-title">Plots &amp; Residential Land</div>
-            <div class="property-specs">Clear Title &bull; High-Growth Corridors</div>
-            <button type="button" class="property-action" onclick="openModal('Plots & Residential Land')">Request Dossier</button>
-          </div>
-        </article>
-
-        <article class="property-card" data-category="commercial">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Office Spaces & Retail" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Commercial</span>
-            <div class="property-title">Office, Retail &amp; Co-working</div>
-            <div class="property-specs">Grade-A Spaces &bull; Enterprise Leasing</div>
-            <button type="button" class="property-action" onclick="openModal('Office, Retail & Co-working')">Request Dossier</button>
-          </div>
-        </article>
-
-        <article class="property-card" data-category="commercial">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Warehouses & Logistics" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Commercial</span>
-            <div class="property-title">Warehouses &amp; Logistics</div>
-            <div class="property-specs">Industrial Parks &bull; Built-to-Suit (BTS)</div>
-            <button type="button" class="property-action" onclick="openModal('Warehouses & Built-to-Suit (BTS)')">Request Dossier</button>
-          </div>
-        </article>
-
-        <article class="property-card" data-category="commercial">
-          <div class="property-img-wrap">
-            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Hotels & Hospitals" />
-          </div>
-          <div class="property-meta">
-            <span class="property-type">Commercial</span>
-            <div class="property-title">Hotels, Hospitals &amp; Land</div>
-            <div class="property-specs">Hospitality &bull; Healthcare &bull; Co-living</div>
-            <button type="button" class="property-action" onclick="openModal('Hotels, Hospitals & Commercial Land')">Request Dossier</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Leadership & Client Values Band -->
-  <section class="testimonial-band">
-    <div class="container">
-      <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Leadership &amp; Values</h2>
-      <div class="quote-grid">
-        <div class="quote-card">
-          <span class="quote-mark">&ldquo;</span>
-          <p>Our focus is to understand your requirements and deliver the right real estate solutions with transparency and professionalism.</p>
-          <span class="quote-author">— Lakshmipathi Bandi, Founder &amp; CEO</span>
-        </div>
-        <div class="quote-card">
-          <span class="quote-mark">&ldquo;</span>
-          <p>Built on Honesty, Guided by Integrity, and Driven by Excellence across every residential and commercial mandate.</p>
-          <span class="quote-author">— V2B Realty's Core Ethos</span>
-        </div>
-        <div class="quote-card">
-          <span class="quote-mark">&ldquo;</span>
-          <p>Whether your requirement is immediate or part of your future plans, we deliver solutions designed for long-term value.</p>
-          <span class="quote-author">— Bangalore &amp; Pan-India Desk</span>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3>Transaction Management</h3>
+          <p>End-to-end stewardship from shortlisting and negotiation through diligence, documentation, and closure.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer: Let's Talk / Business Hours -->
-  <footer id="contact" class="footer-section">
+  <section id="expertise" class="section">
     <div class="container">
-      <div class="split-brand" style="margin-bottom: 16px;">V2B Realty<br />Private Limited</div>
-      <div class="footer-grid">
+      <div class="section-top">
         <div>
-          <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Let's Talk</h2>
-          <div class="contact-stack">
-            <div class="contact-pill">
-              <span>Bangalore &amp; Major Cities in India</span>
-            </div>
-            <button type="button" class="contact-pill" onclick="copyEmail()">
-              <span>v2brealtyprivatelimited@gmail.com</span>
-              <span id="copyLabel" style="font-size: 0.75rem; opacity: 0.8;">Copy</span>
-            </button>
-            <button type="button" class="contact-pill" onclick="openModal('Direct Advisory Discussion')">
-              <span>Schedule a Brief Discussion</span>
-              <span>&rarr;</span>
-            </button>
-            <div class="social-pill">
-              <span>FOUNDER &amp; CEO</span>
-              <span>Lakshmipathi Bandi</span>
-            </div>
-          </div>
+          <span class="eyebrow">Asset Classes</span>
+          <h2>Our Expertise</h2>
         </div>
-
-        <div>
-          <h2 style="font-size: clamp(2.2rem, 3.6vw, 3.2rem);">Business Hours</h2>
-          <div class="hours-card">
-            <strong>Monday to Friday</strong>
-            9:00 am to 6:00 pm
-            <strong>Saturday</strong>
-            9:00 am to 12 noon
-            <strong>Sunday</strong>
-            By appointment only.
-          </div>
+        <div class="filters">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="residential">Residential</button>
+          <button class="chip" type="button" data-filter="commercial">Commercial &amp; BTS</button>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; <span id="year"></span> V2B Realty Private Limited. All rights reserved.</span>
+      <div class="grid-3">
+        <article class="card" data-category="residential">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80" alt="Villas and duplexes" /></div>
+          <div class="card-body">
+            <span class="card-tag">Residential</span>
+            <h3>Villas &amp; Duplexes</h3>
+            <p class="card-specs">Buying &bull; Selling &bull; Leasing</p>
+            <button class="card-link" type="button" onclick="openModal('Residential Villas & Duplexes')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Apartments and houses" /></div>
+          <div class="card-body">
+            <span class="card-tag">Residential</span>
+            <h3>Apartments &amp; Houses</h3>
+            <p class="card-specs">Gated Communities &bull; Prime Estates</p>
+            <button class="card-link" type="button" onclick="openModal('Apartments & Independent Houses')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80" alt="Plots and residential land" /></div>
+          <div class="card-body">
+            <span class="card-tag">Residential</span>
+            <h3>Plots &amp; Land</h3>
+            <p class="card-specs">Clear Title &bull; Long-Term Appreciation</p>
+            <button class="card-link" type="button" onclick="openModal('Plots & Residential Land')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" alt="Office and retail" /></div>
+          <div class="card-body">
+            <span class="card-tag">Commercial</span>
+            <h3>Office, Retail &amp; Co-working</h3>
+            <p class="card-specs">Enterprise Leasing &bull; Flagship Spaces</p>
+            <button class="card-link" type="button" onclick="openModal('Office, Retail & Co-working')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80" alt="Warehouses and BTS" /></div>
+          <div class="card-body">
+            <span class="card-tag">Commercial</span>
+            <h3>Warehouses &amp; BTS</h3>
+            <p class="card-specs">Logistics Parks &bull; Built-to-Suit</p>
+            <button class="card-link" type="button" onclick="openModal('Warehouses & Built-to-Suit')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="Hotels and hospitals" /></div>
+          <div class="card-body">
+            <span class="card-tag">Commercial</span>
+            <h3>Hotels, Hospitals &amp; Land</h3>
+            <p class="card-specs">Hospitality &bull; Healthcare &bull; Co-living</p>
+            <button class="card-link" type="button" onclick="openModal('Hotels, Hospitals & Commercial Land')">Request Dossier <span>&rarr;</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership" class="band">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">Leadership</span>
+          <h2>Lakshmipathi Bandi</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="quote-box">
+          <p>&ldquo;Our focus is to understand your requirements and deliver the right real estate solutions with transparency and professionalism.&rdquo;</p>
+          <span>Founder &amp; CEO &bull; V2B Realty's</span>
+        </div>
+        <div class="quote-box">
+          <p>&ldquo;Built on honesty, guided by integrity, and structured for decisive execution across every mandate.&rdquo;</p>
+          <span>Advisory Standard</span>
+        </div>
+        <div class="quote-box">
+          <p>&ldquo;Whether immediate or part of a multi-year expansion plan, we align real estate with enduring value.&rdquo;</p>
+          <span>Bangalore &amp; Major Indian Cities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="eyebrow">Direct Desk</span>
+        <h2 style="font-size: clamp(2.4rem, 4vw, 3.4rem);">Let's Talk</h2>
+        <div class="contact-list">
+          <button class="contact-row" type="button" onclick="copyEmail()">
+            <span>v2brealtyprivatelimited@gmail.com</span>
+            <span id="copyLabel" style="color: var(--brass); font-size: 0.78rem; text-transform: uppercase;">Copy</span>
+          </button>
+          <button class="contact-row" type="button" onclick="openModal('Direct Advisory Discussion')">
+            <span>Schedule a Brief Discussion</span>
+            <span style="color: var(--brass);">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hours">
+        <h3>Business Hours</h3>
+        <p><strong>Monday – Friday</strong>9:00 am to 6:00 pm</p>
+        <p><strong>Saturday</strong>9:00 am to 12:00 noon</p>
+        <p style="margin-bottom: 0;"><strong>Sunday</strong>By appointment only</p>
+      </div>
+
+      <div class="foot-base" style="grid-column: 1 / -1;">
+        <span>&copy; <span id="year"></span> V2B Realty Private Limited</span>
         <span>Vision. Value. Victory.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Inquiry Modal -->
-  <div id="inquiryModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
-      <h3>Request Advisory</h3>
-      <p>Share your requirement and we'll prepare a pre-filled email draft for Lakshmipathi Bandi.</p>
-      <form id="inquiryForm">
-        <div class="form-group">
-          <label for="m-name">Your Name</label>
-          <input id="m-name" type="text" required placeholder="Full name" />
-        </div>
-        <div class="form-group">
-          <label for="m-phone">Phone / WhatsApp</label>
-          <input id="m-phone" type="tel" required placeholder="+91 98XXX XXXXX" />
-        </div>
-        <div class="form-group">
-          <label for="m-mandate">Mandate / Interest</label>
-          <input id="m-mandate" type="text" required />
-        </div>
-        <div class="form-group">
-          <label for="m-notes">Brief Notes</label>
-          <textarea id="m-notes" rows="3" placeholder="Location, size, budget, or timeline..."></textarea>
-        </div>
-        <button type="submit" class="btn-pill btn-solid" style="width: 100%;">Open Email Draft</button>
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-x" type="button" onclick="closeModal()">&times;</button>
+      <span class="eyebrow" style="margin-bottom: 6px;">Private Inquiry</span>
+      <h3 style="font-size: 2.1rem; margin-bottom: 16px;">Request Advisory</h3>
+      <form id="modalForm">
+        <div class="field"><label for="mName">Your Name</label><input id="mName" type="text" required placeholder="Full name" /></div>
+        <div class="field"><label for="mPhone">Phone / WhatsApp</label><input id="mPhone" type="tel" required placeholder="+91 98XXX XXXXX" /></div>
+        <div class="field"><label for="mMandate">Mandate</label><input id="mMandate" type="text" required /></div>
+        <div class="field"><label for="mNotes">Notes</label><textarea id="mNotes" rows="3" placeholder="Location, size, budget, timeline..."></textarea></div>
+        <button class="btn btn-gold" type="submit" style="width: 100%;">Open Email Draft</button>
       </form>
     </div>
   </div>
@@ -828,64 +717,49 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Expertise Filter
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const propertyCards = document.querySelectorAll('.property-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        propertyCards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !show);
-        });
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const f = chip.dataset.filter;
+        chips.forEach((c) => c.classList.toggle('active', c === chip));
+        cards.forEach((card) => card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f));
       });
     });
 
-    // Copy Email
     async function copyEmail() {
       const email = 'v2brealtyprivatelimited@gmail.com';
       const label = document.getElementById('copyLabel');
       try {
         await navigator.clipboard.writeText(email);
-        label.textContent = 'Copied!';
-        setTimeout(() => (label.textContent = 'Copy'), 2200);
+        label.textContent = 'Copied';
+        setTimeout(() => (label.textContent = 'Copy'), 2000);
       } catch {
-        window.prompt('Copy email address:', email);
+        window.prompt('Copy email:', email);
       }
     }
 
-    // Modal
-    const modal = document.getElementById('inquiryModal');
-    const mandateInput = document.getElementById('m-mandate');
-
+    const modal = document.getElementById('modal');
+    const mandateEl = document.getElementById('mMandate');
     function openModal(mandate) {
-      mandateInput.value = mandate || 'General Inquiry';
+      mandateEl.value = mandate || 'Advisory Inquiry';
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
     }
-
     function closeModal() {
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
     }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+    document.getElementById('modalForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('m-name').value.trim();
-      const phone = document.getElementById('m-phone').value.trim();
-      const mandate = mandateInput.value.trim();
-      const notes = document.getElementById('m-notes').value.trim() || 'N/A';
-
+      const name = document.getElementById('mName').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const mandate = mandateEl.value.trim();
+      const notes = document.getElementById('mNotes').value.trim() || 'N/A';
       const subject = encodeURIComponent(`V2B Realty Inquiry: ${mandate} (${name})`);
-      const body = encodeURIComponent(
-        `Greetings V2B Realty's Team,\n\nName: ${name}\nPhone/WhatsApp: ${phone}\nMandate: ${mandate}\nNotes: ${notes}`
-      );
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nMandate: ${mandate}\nNotes: ${notes}`);
       window.location.href = `mailto:v2brealtyprivatelimited@gmail.com?subject=${subject}&body=${body}`;
       closeModal();
     });
