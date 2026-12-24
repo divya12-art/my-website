@@ -18,10 +18,16 @@
             src="./1798121407644.png"
             alt="V2B Reality's Logo"
             class="brand-logo"
-            onerror="this.parentElement.style.display='none'; document.getElementById('logoMissingHeader').style.display='inline-flex';"
+            onerror="this.parentElement.style.display='none'; document.getElementById('brandSvgFallback').style.display='inline-flex';"
           />
         </span>
-        <span id="logoMissingHeader" class="logo-missing" style="display:none;">1798121407644.png not found</span>
+        <span id="brandSvgFallback" class="brand-svg-badge" style="display:none;" aria-hidden="true">
+          <svg viewBox="0 0 64 40" width="48" height="30">
+            <path d="M8 34L20 12l12 22H8zm24 0l10-18 14 18H32z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M22 12V6h8v12" fill="none" stroke="currentColor" stroke-width="2" />
+            <line x1="2" y1="37" x2="62" y2="37" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </span>
         <span class="brand-text">
           <strong>V2B Reality's</strong>
         </span>

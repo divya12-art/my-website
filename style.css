@@ -85,13 +85,15 @@ body {
   transform-origin: center;
 }
 
-.logo-missing {
+.brand-svg-badge {
   align-items: center;
+  justify-content: center;
   padding: 6px 10px;
-  border: 1px dashed var(--brass);
+  border: 1px solid var(--line);
   border-radius: 6px;
+  background: rgba(27, 29, 25, 0.72);
   color: var(--brass-bright);
-  font-size: 0.75rem;
+  flex-shrink: 0;
 }
 
 .brand-text {
