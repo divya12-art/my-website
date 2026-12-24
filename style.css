@@ -57,38 +57,21 @@ body {
   text-decoration: none;
 }
 
-.brand-logo {
-  display: none;
-  height: 42px;
+.brand-logo,
+.brand-logo.is-loaded {
+  display: block;
+  height: 44px;
   width: auto;
   object-fit: contain;
   border-radius: 6px;
   background: var(--ivory);
-  padding: 4px 8px;
-}
-
-.brand-logo.is-loaded {
-  display: block;
-}
-
-.brand-logo.is-loaded + .brand-svg {
-  display: none;
-}
-
-.brand-svg {
-  color: var(--brass-bright);
-  flex-shrink: 0;
+  padding: 4px 10px;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
-}
-
-.brand-text small {
-  color: var(--muted);
-  font-size: 0.75rem;
 }
 
 .nav {
@@ -192,17 +175,15 @@ h2 {
   align-self: flex-start;
 }
 
-.lockup-img {
-  display: none;
+.lockup-img,
+.lockup-img.is-loaded {
+  display: block;
   height: 36px;
   width: auto;
+  object-fit: contain;
   background: var(--ivory);
   padding: 4px 8px;
   border-radius: 4px;
-}
-
-.lockup-img.is-loaded {
-  display: block;
 }
 
 .lead {
